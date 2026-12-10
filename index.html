@@ -4,36 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
+<meta name="description" content="Pune Through Time — explore India's heritage through interactive stories, historical timelines and past-versus-present comparisons.">
 <title>Pune Through Time | Digital Heritage</title>
 
-<link rel="preconnect" href="https://images.indianexpress.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 <div class="grain"></div>
 
+<!-- CINEMATIC TRANSITION -->
+<div id="time-machine" class="time-machine">
+  <div class="time-machine-content">
+    <span>TRAVELLING THROUGH TIME</span>
+    <h2 id="time-machine-title">PUNE • 1732</h2>
+    <div class="time-loader"><i></i></div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
 <header class="nav">
-  <div class="brand">
+  <a class="brand" href="#home">
     <span class="mark">PTT</span>
     <div>
       <b>PUNE THROUGH TIME</b>
-      <small>Digital Heritage Project</small>
+      <small>DIGITAL HERITAGE PROJECT</small>
     </div>
-  </div>
+  </a>
 
   <nav>
     <a href="#home">Home</a>
     <a href="#places">Places</a>
     <a href="#details">Experience</a>
     <a href="#qr-codes">QR Codes</a>
+    <a href="#quiz">Quiz</a>
     <a href="#about">About</a>
   </nav>
 </header>
 
 <main>
 
-<!-- HOME -->
+<!-- HERO -->
 <section id="home" class="hero">
   <div class="hero-copy">
     <div class="status">
@@ -45,15 +58,20 @@
     <h1>Bring Pune's<br><span>History to Life.</span></h1>
 
     <p>
-      One QR code can turn a place into a story.
-      Compare the past with the present, explore
-      the timeline, and see how heritage survives
-      through time.
+      What if you could travel through time without leaving
+      your screen? Discover forgotten stories, explore
+      historic landmarks and witness the transformation
+      of India's heritage.
     </p>
 
     <div class="hero-actions">
-      <a class="button" href="#places">Explore Places</a>
-      <a class="ghost" href="#details">Try the Slider ↔</a>
+      <a class="button" href="#places">Start Exploring</a>
+      <a class="ghost" href="#details">Enter Time Machine ↔</a>
+    </div>
+
+    <div class="hero-caption">
+      <span>07 LOCATIONS</span>
+      <span>01 JOURNEY THROUGH TIME</span>
     </div>
   </div>
 
@@ -64,38 +82,42 @@
 
 <!-- INTRO -->
 <section class="intro">
-  <p class="eyebrow">THE CONCEPT</p>
+  <p class="eyebrow">THE IDEA</p>
 
-  <h2>What if you could <span>slide through time?</span></h2>
+  <h2>History isn't gone.<br><span>It's waiting to be discovered.</span></h2>
 
   <p>
-    Scan a QR code at a landmark and open its digital story.
-    The central Past ↔ Present slider lets visitors visually
-    compare history with today.
+    Every monument has a story. Every street holds a memory.
+    Pune Through Time uses QR technology and interactive
+    storytelling to connect the past with the present.
   </p>
 
   <div class="stats">
     <div><b>07</b><span>HERITAGE STORIES</span></div>
-    <div><b>01</b><span>INTERACTIVE SLIDER</span></div>
+    <div><b>02</b><span>WAYS TO EXPLORE</span></div>
     <div><b>∞</b><span>MEMORIES TO PRESERVE</span></div>
   </div>
 </section>
 
 <!-- QR SCANNER -->
 <section class="scanner-section" id="scanner">
-  <h2>Explore with QR Scanner</h2>
-  <p>Scan a location QR code to explore its history.</p>
+  <div class="section-head">
+    <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+    <h2>Scan. <span>Discover.</span> Experience.</h2>
+    <p>Scan a project QR code to open the story of a historical place.</p>
+  </div>
 
-  <button id="start-scan" class="button">
-    Scan QR Code
+  <button id="start-scan" class="button" type="button">
+    OPEN QR SCANNER
   </button>
 
   <div id="scanner-box" style="display:none;">
     <div id="qr-reader"></div>
-    <p id="scanner-status">Starting camera...</p>
-
-    <button id="close-scan" class="button">
-      Close Scanner
+    <p id="scanner-status" aria-live="polite">
+      Camera permission is required.
+    </p>
+    <button id="close-scan" class="ghost" type="button">
+      CLOSE SCANNER
     </button>
   </div>
 </section>
@@ -103,27 +125,29 @@
 <!-- PLACES -->
 <section id="places" class="places">
   <div class="section-head">
-    <p class="eyebrow">EXPLORE</p>
-    <h2>Historic Places <span>Across Time</span></h2>
-    <p>Tap any place to load its full story.</p>
+    <p class="eyebrow">CHOOSE YOUR DESTINATION</p>
+    <h2>Seven Places. <span>Seven Stories.</span></h2>
+    <p>Select a destination and begin exploring its history.</p>
   </div>
 
   <div id="cards" class="cards"></div>
 </section>
 
-<!-- EXPERIENCE / SLIDER -->
+<!-- EXPERIENCE -->
 <section id="details" class="details">
+
   <div class="section-head">
     <p id="category" class="eyebrow">HISTORICAL PLACE</p>
     <h2 id="name">Shaniwar Wada</h2>
     <p id="location">Pune</p>
   </div>
 
+  <!-- PAST AND PRESENT -->
   <div class="compare">
-    <img id="present" src="" alt="Present view">
+    <img id="present" src="" alt="Present day view">
 
     <div id="pastWrap">
-      <img id="past" src="" alt="Past view">
+      <img id="past" src="" alt="Historical view">
     </div>
 
     <div class="compare-glow"></div>
@@ -136,21 +160,25 @@
       min="0"
       max="100"
       value="50"
-      aria-label="Past and present slider"
+      aria-label="Compare historical and present images"
     >
 
     <span class="tag left">PAST</span>
     <span class="tag right">PRESENT</span>
 
-    <div class="drag-note">
-      DRAG TO TRAVEL THROUGH TIME
-    </div>
+    <div class="drag-note">DRAG TO TRAVEL THROUGH TIME</div>
   </div>
 
+  <div class="time-caption">
+    <span>THEN</span>
+    <span id="time-caption-year">NOW</span>
+  </div>
+
+  <!-- STORY AND FACTS -->
   <div class="info-grid">
     <article>
       <p class="eyebrow">THE STORY</p>
-      <h3 id="storyTitle">History</h3>
+      <h3 id="storyTitle">The Story</h3>
       <p id="story"></p>
     </article>
 
@@ -159,12 +187,10 @@
         <small>Historical period</small>
         <b id="year"></b>
       </div>
-
       <div>
         <small>Category</small>
         <b id="type"></b>
       </div>
-
       <div>
         <small>Area</small>
         <b id="area"></b>
@@ -172,82 +198,157 @@
     </aside>
   </div>
 
-  <div class="timeline">
-    <p class="eyebrow">THROUGH THE YEARS</p>
-    <div id="events"></div>
-  </div>
-
-  <div class="location">
+  <!-- AUDIO GUIDE -->
+  <section class="feature-panel audio-panel">
     <div>
-      <p class="eyebrow">LOCATION</p>
-      <h3 id="mapName"></h3>
-      <p>Open this place in Google Maps.</p>
+      <p class="eyebrow">LISTEN TO HISTORY</p>
+      <h3>Let the story <span>speak.</span></h3>
+      <p>Listen to the selected place's story using your device's voice.</p>
     </div>
 
-    <a
-      id="map"
-      class="button"
-      target="_blank"
-      rel="noopener"
-    >Open Map ↗</a>
+    <div class="audio-controls">
+      <label for="audio-language">Language</label>
+      <select id="audio-language">
+        <option value="en-IN">English</option>
+        <option value="mr-IN">Marathi</option>
+      </select>
+
+      <button id="audio-play" class="button" type="button">
+        ▶ LISTEN
+      </button>
+
+      <button id="audio-stop" class="ghost" type="button">
+        STOP
+      </button>
+
+      <p id="audio-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- HIDDEN STORIES -->
+  <section class="hidden-stories">
+    <div class="section-head">
+      <p class="eyebrow">LOOK CLOSER</p>
+      <h2>Hidden <span>Stories.</span></h2>
+      <p>Discover interesting facts about the selected place.</p>
+    </div>
+
+    <div id="hidden-story-list" class="hidden-story-grid"></div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline">
+    <p class="eyebrow">A JOURNEY THROUGH THE YEARS</p>
+    <h3>History in <span>Motion.</span></h3>
+    <div id="events"></div>
+  </section>
+
+  <!-- MAP -->
+  <div class="location">
+    <div>
+      <p class="eyebrow">FIND THIS PLACE</p>
+      <h3 id="mapName"></h3>
+      <p>Explore its location on Google Maps.</p>
+    </div>
+
+    <a id="map" class="button" target="_blank" rel="noopener">
+      EXPLORE MAP ↗
+    </a>
   </div>
 
   <p id="credit" class="credit"></p>
 </section>
 
-<!-- QR CODE GENERATOR -->
-<section class="scanner-section" id="qr-codes">
+<!-- QR GENERATOR -->
+<section class="scanner-section qr-section" id="qr-codes">
   <div class="section-head">
-    <p class="eyebrow">SCAN • EXPLORE • DISCOVER</p>
+    <p class="eyebrow">TAKE HISTORY WITH YOU</p>
     <h2>One Place. <span>One QR Code.</span></h2>
     <p>
-      Download individual QR codes for all seven
-      historical places.
+      Download a QR code for any destination.
+      Scan it to open that place's digital story.
     </p>
   </div>
 
   <div id="qr-list" class="qr-grid"></div>
 </section>
 
+<!-- QUIZ -->
+<section id="quiz" class="quiz-section">
+  <div class="section-head">
+    <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+    <h2>Are you a <span>History Explorer?</span></h2>
+    <p>Take the heritage challenge and discover how much you know.</p>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-top">
+      <span id="quiz-progress">QUESTION 1</span>
+      <span id="quiz-score">SCORE: 0</span>
+    </div>
+
+    <div class="quiz-progress-track">
+      <div id="quiz-progress-bar"></div>
+    </div>
+
+    <h3 id="quiz-question">Ready to test your history knowledge?</h3>
+
+    <div id="quiz-options" class="quiz-options"></div>
+
+    <p id="quiz-feedback" aria-live="polite"></p>
+
+    <button id="quiz-next" class="button" type="button">
+      START CHALLENGE
+    </button>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about" class="about">
   <div class="section-head">
-    <p class="eyebrow">FIELD PROJECT</p>
-
-    <h2>
-      One Place. One QR Code.
-      <span>One Story.</span>
-    </h2>
+    <p class="eyebrow">BSC COMPUTER SCIENCE • FIELD PROJECT</p>
+    <h2>Technology meets <span>Heritage.</span></h2>
+    <p>
+      A digital experience that connects people with the history
+      of places through simple and accessible technology.
+    </p>
   </div>
 
   <div class="about-grid">
     <div>
       <div class="icon">QR</div>
-      <h3>QR Access</h3>
-      <p>
-        Each printed QR code can open the correct
-        place using a URL hash such as #shaniwarwada.
-      </p>
+      <h3>QR Technology</h3>
+      <p>Scan a printed QR code to directly access a historical place's digital story.</p>
     </div>
 
     <div>
       <div class="icon">↔</div>
-      <h3>Past ↔ Present</h3>
-      <p>
-        The main feature is an interactive image
-        comparison slider designed for a live
-        classroom demo.
-      </p>
+      <h3>Time Comparison</h3>
+      <p>Compare old and present photographs using an interactive image slider.</p>
     </div>
 
     <div>
-      <div class="icon">⌖</div>
-      <h3>Digital Heritage</h3>
-      <p>
-        Turn local history into a visual,
-        mobile-friendly experience that students
-        can explore anywhere.
-      </p>
+      <div class="icon">♫</div>
+      <h3>Audio Stories</h3>
+      <p>Listen to historical information through your device's built-in speech feature.</p>
+    </div>
+
+    <div>
+      <div class="icon">⌛</div>
+      <h3>Interactive Timeline</h3>
+      <p>Explore important events and understand how each place changed over time.</p>
+    </div>
+
+    <div>
+      <div class="icon">✦</div>
+      <h3>Hidden Stories</h3>
+      <p>Discover additional facts and details about historical landmarks.</p>
+    </div>
+
+    <div>
+      <div class="icon">?</div>
+      <h3>Heritage Quiz</h3>
+      <p>Test your knowledge through a short interactive history challenge.</p>
     </div>
   </div>
 </section>
@@ -257,15 +358,17 @@
 <!-- FOOTER -->
 <footer>
   <b>Pune Through Time</b>
-  <p>BSc Computer Science Field Project • 2026</p>
+  <p>Digital Heritage Experience • BSc Computer Science Field Project • 2026</p>
   <p class="footer-note">
-    Demo website • Verify image permissions and
-    historical facts before public publication.
+    Historical information and image credits are provided for educational demonstration.
   </p>
+  <a href="#home" class="back-top">BACK TO TOP ↑</a>
 </footer>
 
-<!-- QR LIBRARIES: KEEP BEFORE script.js -->
+<!-- QR SCANNER LIBRARY -->
 <script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- QR GENERATOR LIBRARY -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <!-- MAIN JAVASCRIPT -->
