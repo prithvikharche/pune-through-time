@@ -82,7 +82,7 @@ const places = {
     area: "Kasba Peth",
     type: "Historic Memorial",
     year: "17th Century",
-    old: "images/lalmahal-old.svg",
+    old: "images/lalmahal-old.jpg",
     now: "images/lalmahal-now.jpg",
     story: "Lal Mahal is strongly associated with the early life of Chhatrapati Shivaji Maharaj and the history of Pune. The present structure is maintained as a cultural and historical landmark.",
     map: "https://www.google.com/maps/search/?api=1&query=Lal+Mahal+Pune",
