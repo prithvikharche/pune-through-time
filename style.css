@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* RESET */
+/* =========================
+   RESET AND GLOBAL DESIGN
+========================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,6 +12,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -30,7 +34,24 @@ body:before {
   z-index: -2;
 }
 
-/* GRAIN */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================
+   GRAIN EFFECT
+========================= */
+
 .grain {
   position: fixed;
   inset: -50%;
@@ -51,12 +72,79 @@ body:before {
   100% { transform: translate(0,0); }
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+/* =========================
+   TIME MACHINE TRANSITION
+========================= */
+
+.time-machine {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle, rgba(184,150,91,.18), transparent 45%),
+    #050505;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* NAVIGATION */
+.time-machine.active {
+  display: flex;
+  animation: timeTravel .9s ease forwards;
+}
+
+.time-machine-content {
+  text-align: center;
+  padding: 25px;
+}
+
+.time-machine-content span {
+  color: #b8965b;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.time-machine-content h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 7vw, 65px);
+  margin: 15px 0;
+  color: #eee;
+}
+
+.time-loader {
+  width: 180px;
+  height: 2px;
+  background: #333;
+  margin: 25px auto;
+  overflow: hidden;
+}
+
+.time-loader i {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #d9b66f;
+  animation: loader 1s ease-in-out infinite;
+}
+
+@keyframes loader {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
+}
+
+@keyframes timeTravel {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
 .nav {
   position: fixed;
   top: 0;
@@ -67,7 +155,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(7,7,7,.72);
+  background: rgba(7,7,7,.78);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255,255,255,.08);
 }
@@ -104,11 +192,12 @@ a {
 
 .nav nav {
   display: flex;
-  gap: 26px;
+  gap: 19px;
+  align-items: center;
 }
 
 .nav nav a {
-  font-size: 11px;
+  font-size: 10px;
   color: #aaa;
   transition: .2s;
 }
@@ -117,21 +206,36 @@ a {
   color: #d2b377;
 }
 
-/* HERO */
+/* =========================
+   HERO SECTION
+========================= */
+
 .hero {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 130px 8% 80px;
+  padding: 145px 8% 90px;
   position: relative;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.5),rgba(0,0,0,.8)),
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.48),rgba(0,0,0,.82)),
     linear-gradient(180deg,transparent 65%,#080808 100%),
     url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shaniwar_Wada_Main_Gate_01.jpg/1280px-Shaniwar_Wada_Main_Gate_01.jpg") center/cover;
 }
 
 .hero-copy {
   max-width: 760px;
+  animation: heroEnter 1s ease both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .status {
@@ -153,6 +257,11 @@ a {
   border-radius: 50%;
   background: #b8965b;
   box-shadow: 0 0 15px #b8965b;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; }
 }
 
 .eyebrow {
@@ -172,7 +281,8 @@ a {
 }
 
 .hero h1 span,
-h2 span {
+h2 span,
+h3 span {
   color: #b8965b;
 }
 
@@ -187,6 +297,7 @@ h2 span {
   display: flex;
   gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .button {
@@ -204,6 +315,7 @@ h2 span {
 .button:hover {
   background: #d2b377;
   transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(184,150,91,.18);
 }
 
 .ghost {
@@ -211,6 +323,7 @@ h2 span {
   padding: 12px 22px;
   border: 1px solid #444;
   color: #bbb;
+  background: transparent;
   font-size: 10px;
   letter-spacing: 1px;
   transition: .25s;
@@ -219,6 +332,15 @@ h2 span {
 .ghost:hover {
   border-color: #b8965b;
   color: #b8965b;
+}
+
+.hero-caption {
+  display: flex;
+  gap: 25px;
+  margin-top: 55px;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 2px;
 }
 
 .scroll-cue {
@@ -235,12 +357,15 @@ h2 span {
   margin-left: 10px;
 }
 
-/* SECTIONS */
+/* =========================
+   COMMON SECTIONS
+========================= */
+
 .intro,
 .places,
 .details,
 .about {
-  padding: 120px 7%;
+  padding: 115px 7%;
 }
 
 .intro {
@@ -256,7 +381,7 @@ h2 span {
   line-height: 1.1;
 }
 
-.intro > p:last-child {
+.intro > p:not(.eyebrow) {
   max-width: 720px;
   margin: 25px auto;
   color: #888;
@@ -295,20 +420,23 @@ h2 span {
   color: #666;
 }
 
-/* PLACE CARDS */
-.places {
-  background: linear-gradient(180deg,#0d0d0d,#090909);
-}
-
 .section-head {
   text-align: center;
   margin-bottom: 45px;
 }
 
 .section-head > p:last-child {
-  color: #666;
-  font-size: 11px;
-  margin-top: 8px;
+  color: #777;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* =========================
+   PLACE CARDS
+========================= */
+
+.places {
+  background: linear-gradient(180deg,#0d0d0d,#090909);
 }
 
 .cards {
@@ -382,7 +510,50 @@ h2 span {
   margin-top: 12px;
 }
 
-/* PAST VS PRESENT SLIDER */
+/* =========================
+   SCANNER
+========================= */
+
+.scanner-section {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.scanner-section h2 {
+  color: #d9b66f;
+  margin-bottom: 12px;
+}
+
+#scanner-box {
+  max-width: 420px;
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid #d9b66f;
+  background: #101010;
+}
+
+#qr-reader {
+  width: 100%;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+#qr-reader video {
+  width: 100% !important;
+  object-fit: cover;
+}
+
+#scanner-status {
+  margin: 15px 0;
+  color: #d9b66f;
+  font-size: 12px;
+}
+
+/* =========================
+   PAST VS PRESENT SLIDER
+========================= */
+
 .details {
   background: #060606;
 }
@@ -397,9 +568,9 @@ h2 span {
   overflow: hidden;
   border: 1px solid #333;
   box-shadow: 0 25px 90px rgba(0,0,0,.55);
+  background: #151515;
 }
 
-/* Present image */
 .compare > img {
   position: absolute;
   inset: 0;
@@ -408,7 +579,6 @@ h2 span {
   object-fit: cover;
 }
 
-/* Past image container */
 .compare #pastWrap {
   position: absolute;
   left: 0;
@@ -419,7 +589,6 @@ h2 span {
   z-index: 2;
 }
 
-/* IMPORTANT FIX: past image matches the full slider width */
 .compare #pastWrap img {
   position: absolute;
   left: 0;
@@ -430,7 +599,6 @@ h2 span {
   object-fit: cover;
 }
 
-/* Slider decoration */
 .compare:after {
   content: "";
   position: absolute;
@@ -473,6 +641,7 @@ h2 span {
   background: #fff;
   z-index: 4;
   box-shadow: 0 0 18px rgba(255,255,255,.7);
+  pointer-events: none;
 }
 
 .compare #handle {
@@ -490,6 +659,7 @@ h2 span {
   z-index: 5;
   font-weight: 700;
   box-shadow: 0 0 30px rgba(0,0,0,.55);
+  pointer-events: none;
 }
 
 .tag {
@@ -501,6 +671,7 @@ h2 span {
   padding: 6px 10px;
   font-size: 8px;
   letter-spacing: 2px;
+  pointer-events: none;
 }
 
 .tag.left {
@@ -523,9 +694,23 @@ h2 span {
   letter-spacing: 2px;
   color: #ddd;
   white-space: nowrap;
+  pointer-events: none;
 }
 
-/* INFORMATION */
+.time-caption {
+  max-width: 1100px;
+  margin: 12px auto;
+  display: flex;
+  justify-content: space-between;
+  color: #b8965b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   STORY AND FACTS
+========================= */
+
 .info-grid {
   max-width: 1100px;
   margin: 65px auto 0;
@@ -568,18 +753,148 @@ h2 span {
   font-size: 13px;
 }
 
-/* TIMELINE */
+/* =========================
+   AUDIO GUIDE
+========================= */
+
+.feature-panel {
+  max-width: 1100px;
+  margin: 75px auto;
+  padding: 35px;
+  border: 1px solid #332a1c;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(184,150,91,.09),transparent 40%),
+    #101010;
+}
+
+.audio-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.feature-panel h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+}
+
+.feature-panel p:not(.eyebrow) {
+  color: #888;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-controls label {
+  width: 100%;
+  color: #aaa;
+  font-size: 10px;
+}
+
+.audio-controls select {
+  padding: 12px;
+  background: #171717;
+  color: #eee;
+  border: 1px solid #55452c;
+  outline: none;
+}
+
+#audio-status {
+  width: 100%;
+  color: #b8965b;
+  font-size: 11px;
+}
+
+/* =========================
+   HIDDEN STORIES
+========================= */
+
+.hidden-stories {
+  max-width: 1100px;
+  margin: 75px auto;
+}
+
+.hidden-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.hidden-story-card {
+  border: 1px solid #29241b;
+  background: linear-gradient(145deg,#131313,#0c0c0c);
+  padding: 25px;
+  transition: .3s;
+}
+
+.hidden-story-card:hover {
+  border-color: #b8965b;
+  transform: translateY(-4px);
+}
+
+.hidden-story-card .story-number {
+  color: #b8965b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+}
+
+.hidden-story-card h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.hidden-story-card p {
+  color: #888;
+  font-size: 12px;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
 .timeline {
   max-width: 1100px;
-  margin: 70px auto;
+  margin: 75px auto;
+}
+
+.timeline > h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  margin-bottom: 25px;
 }
 
 .event {
   display: grid;
   grid-template-columns: 120px 1fr;
   gap: 25px;
-  padding: 20px 0;
+  padding: 22px 0;
   border-bottom: 1px solid #202020;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: eventEnter .6s ease forwards;
+}
+
+.event:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.event:nth-child(3) {
+  animation-delay: .24s;
+}
+
+@keyframes eventEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .event .date {
@@ -593,7 +908,10 @@ h2 span {
   font-size: 13px;
 }
 
-/* LOCATION */
+/* =========================
+   LOCATION
+========================= */
+
 .location {
   max-width: 1100px;
   margin: auto;
@@ -611,7 +929,7 @@ h2 span {
 }
 
 .location p:not(.eyebrow) {
-  color: #666;
+  color: #777;
   font-size: 11px;
 }
 
@@ -623,7 +941,154 @@ h2 span {
   line-height: 1.7;
 }
 
-/* ABOUT */
+/* =========================
+   QR GENERATOR
+========================= */
+
+.qr-section {
+  background: #0b0b0b;
+}
+
+.qr-grid {
+  max-width: 1100px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.qr-card {
+  background: #111;
+  border: 1px solid #393023;
+  padding: 25px 15px;
+  text-align: center;
+  transition: .25s;
+}
+
+.qr-card:hover {
+  border-color: #b8965b;
+  transform: translateY(-4px);
+}
+
+.qr-card h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #d9b66f;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.qr-image {
+  background: white;
+  width: 210px;
+  height: 210px;
+  padding: 5px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+}
+
+.qr-image img,
+.qr-image canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.qr-card button {
+  cursor: pointer;
+}
+
+/* =========================
+   QUIZ
+========================= */
+
+.quiz-section {
+  padding: 110px 7%;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(184,150,91,.08),transparent 55%),
+    #080808;
+}
+
+.quiz-box {
+  max-width: 720px;
+  margin: auto;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #403522;
+  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  color: #b8965b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.quiz-progress-track {
+  height: 3px;
+  background: #333;
+  margin: 15px 0 30px;
+}
+
+#quiz-progress-bar {
+  height: 100%;
+  width: 0;
+  background: #b8965b;
+  transition: width .3s;
+}
+
+.quiz-box h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 14px 17px;
+  border: 1px solid #333;
+  background: #151515;
+  color: #ddd;
+  text-align: left;
+  transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: #b8965b;
+  color: #d9b66f;
+}
+
+.quiz-option.correct {
+  border-color: #7da77d;
+  background: rgba(80,130,80,.12);
+}
+
+.quiz-option.wrong {
+  border-color: #b76b6b;
+  background: rgba(150,60,60,.12);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+#quiz-feedback {
+  min-height: 30px;
+  margin: 15px 0;
+  color: #d9b66f;
+  font-size: 12px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
 .about {
   background: #0d0d0d;
 }
@@ -665,7 +1130,10 @@ h2 span {
   color: #777;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
+
 footer {
   text-align: center;
   padding: 50px 7%;
@@ -685,62 +1153,63 @@ footer p {
 }
 
 .footer-note {
-  color: #444 !important;
+  color: #555 !important;
 }
 
-/* QR SCANNER */
-.scanner-section {
-  text-align: center;
-  padding: 65px 20px;
+.back-top {
+  display: inline-block;
+  color: #b8965b;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 20px;
 }
 
-.scanner-section h2 {
-  color: #d9b66f;
-  margin-bottom: 12px;
-}
+/* =========================
+   RESPONSIVE TABLET
+========================= */
 
-.scanner-section p {
-  margin-bottom: 20px;
-}
-
-#scanner-box {
-  max-width: 400px;
-  margin: 25px auto;
-  padding: 20px;
-  border: 1px solid #d9b66f;
-  border-radius: 15px;
-}
-
-#qr-reader {
-  width: 100%;
-  margin: auto;
-  overflow: hidden;
-}
-
-#scanner-status {
-  margin-top: 15px;
-  color: #d9b66f;
-}
-
-/* TABLET */
 @media(max-width:1050px) {
   .cards {
     grid-template-columns: repeat(2,1fr);
   }
+
+  .nav nav {
+    gap: 12px;
+  }
+
+  .nav nav a {
+    font-size: 9px;
+  }
 }
 
-/* MOBILE */
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
 @media(max-width:750px) {
+  .nav {
+    padding: 12px 5%;
+  }
+
   .nav nav {
     display: none;
   }
 
+  .brand b {
+    font-size: 11px;
+  }
+
   .hero {
-    padding: 120px 6%;
+    padding: 125px 6% 100px;
   }
 
   .hero h1 {
     font-size: 54px;
+  }
+
+  .hero-caption {
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .hero-actions {
@@ -764,92 +1233,4 @@ footer p {
   }
 
   .stats div:last-child {
-    border-bottom: 0;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    height: 340px;
-  }
-
-  .compare {
-    min-height: 330px;
-  }
-
-  /* Do not change past image width on mobile */
-  .compare #pastWrap img {
-    width: 100%;
-  }
-
-  .drag-note {
-    font-size: 7px;
-  }
-
-  .info-grid,
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .event {
-    grid-template-columns: 80px 1fr;
-  }
-
-  .location {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .scroll-cue {
-    display: none;
-  }
-}
-/* QR CODE GRID */
-
-.qr-grid {
-  max-width: 1100px;
-  margin: 35px auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.qr-card {
-  background: #111;
-  border: 1px solid #393023;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.qr-card h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  color: #d9b66f;
-  margin-bottom: 20px;
-}
-
-.qr-image {
-  background: white;
-  width: 210px;
-  height: 210px;
-  padding: 5px;
-  margin: 0 auto 20px;
-  display: grid;
-  place-items: center;
-}
-
-.qr-image img,
-.qr-image canvas {
-  max-width: 100%;
-}
-
-.qr-card button {
-  cursor: pointer;
-}
-
-@media(max-width:750px) {
-  .qr-grid {
-    grid-template-columns: 1fr;
-  }
-}
+    border-bottom
