@@ -6,8 +6,8 @@ const places = {
     area: "Ganeshkhind",
     type: "University / Heritage",
     year: "Established 1949",
-    old: "images/university-old.svg",
-    now: "https://images.indianexpress.com/2025/09/savitribai-phule-pune-university.jpg?w=1200",
+    old: "images/university-old.jpg",
+    now: "images/university-now.jpg",
     story: "Savitribai Phule Pune University was established in 1949. Its present Ganeshkhind campus grew around a historic main building that was originally a Government House of the Bombay Presidency.",
     map: "https://www.google.com/maps/search/?api=1&query=Savitribai+Phule+Pune+University",
     events: [
@@ -25,8 +25,8 @@ const places = {
     area: "Shaniwar Peth",
     type: "Fort / Historic Residence",
     year: "1732",
-    old: "https://map.sahapedia.org/admin/assets/images/2021042813004573HS_33_Shaniwarwada_Sohoni_Postcard_Image_01.jpg",
-    now: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shaniwar_Wada_Main_Gate_01.jpg/1280px-Shaniwar_Wada_Main_Gate_01.jpg",
+    old: "images/shaniwarwada-old.jpg",
+    now: "images/shaniwarwada-now.jpg",
     story: "Shaniwar Wada became the principal residence of the Peshwas and an important political centre of the Maratha period. The surviving gateway and walls are now among Pune's best-known heritage landmarks.",
     map: "https://www.google.com/maps/search/?api=1&query=Shaniwar+Wada+Pune",
     events: [
@@ -83,7 +83,7 @@ const places = {
     type: "Historic Memorial",
     year: "17th Century",
     old: "images/lalmahal-old.svg",
-    now: "images/lalmahal-now.svg",
+    now: "images/lalmahal-now.jpg",
     story: "Lal Mahal is strongly associated with the early life of Chhatrapati Shivaji Maharaj and the history of Pune. The present structure is maintained as a cultural and historical landmark.",
     map: "https://www.google.com/maps/search/?api=1&query=Lal+Mahal+Pune",
     events: [
