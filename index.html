@@ -33,7 +33,21 @@
   <p>Scan a QR code at a landmark and open its digital story. The central Past ↔ Present slider lets visitors visually compare history with today.</p>
   <div class="stats"><div><b>07</b><span>HERITAGE STORIES</span></div><div><b>01</b><span>INTERACTIVE SLIDER</span></div><div><b>∞</b><span>MEMORIES TO PRESERVE</span></div></div>
 </section>
+<section class="scanner-section">
+  <h2>Explore with QR Scanner</h2>
+  <p>Scan a location QR code to explore its history.</p>
+  <button id="start-scan" class="button">
+    Scan QR Code
+  </button>
 
+  <div id="scanner-box" style="display:none;">
+    <div id="qr-reader"></div>
+    <p id="scanner-status">Starting camera...</p>
+    <button id="close-scan" class="button">
+      Close Scanner
+    </button>
+  </div>
+</section>
 <section id="places" class="places">
   <div class="section-head"><p class="eyebrow">EXPLORE</p><h2>Historic Places <span>Across Time</span></h2><p>Tap any place to load its full story.</p></div>
   <div id="cards" class="cards"></div>
