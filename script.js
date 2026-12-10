@@ -112,3 +112,74 @@ function load(id){
 }
 load(location.hash.slice(1)||"shaniwarwada");
 window.addEventListener("hashchange",()=>load(location.hash.slice(1)));
+// QR SCANNER FEATURE
+
+const scanButton = document.getElementById("start-scan");
+const closeButton = document.getElementById("close-scan");
+const scannerBox = document.getElementById("scanner-box");
+const scannerStatus = document.getElementById("scanner-status");
+
+let qrScanner = null;
+
+scanButton.addEventListener("click", async function () {
+  scannerBox.style.display = "block";
+  scannerStatus.textContent = "Allow camera permission to scan.";
+
+  try {
+    qrScanner = new Html5Qrcode("qr-reader");
+
+    await qrScanner.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 250 }
+      },
+      async function (decodedText) {
+        scannerStatus.textContent = "QR code detected!";
+
+        await qrScanner.stop();
+        qrScanner = null;
+
+        try {
+          const destination = new URL(
+            decodedText,
+            window.location.href
+          );
+
+          if (destination.origin !== window.location.origin) {
+            scannerStatus.textContent =
+              "This QR code is not for Pune Through Time.";
+            return;
+          }
+
+          window.location.href = destination.href;
+
+        } catch (error) {
+          scannerStatus.textContent = "Invalid QR code.";
+        }
+      }
+    );
+
+    scannerStatus.textContent = "Camera is ready. Scan a QR code.";
+
+  } catch (error) {
+    scannerStatus.textContent =
+      "Camera could not start. Allow camera permission and try HTTPS in Chrome.";
+  }
+});
+
+closeButton.addEventListener("click", async function () {
+  if (qrScanner) {
+    try {
+      await qrScanner.stop();
+      qrScanner.clear();
+    } catch (error) {
+      console.log(error);
+    }
+
+    qrScanner = null;
+  }
+
+  scannerBox.style.display = "none";
+});
+
