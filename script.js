@@ -357,3 +357,76 @@ if (closeButton && scannerBox) {
     scannerBox.style.display = "none";
   });
 }
+// GENERATE QR CODES FOR ALL PLACES
+
+const qrList = document.getElementById("qr-list");
+
+if (qrList && typeof QRCode !== "undefined") {
+
+  for (const [id, place] of Object.entries(places)) {
+
+    const card = document.createElement("div");
+    card.className = "qr-card";
+
+    const title = document.createElement("h3");
+    title.textContent = place.name;
+
+    const qrBox = document.createElement("div");
+    qrBox.className = "qr-image";
+
+    const downloadButton = document.createElement("button");
+    downloadButton.className = "button";
+    downloadButton.textContent = "DOWNLOAD QR";
+
+    card.appendChild(title);
+    card.appendChild(qrBox);
+    card.appendChild(downloadButton);
+
+    qrList.appendChild(card);
+
+    // Create the correct website link
+    const placeURL =
+      window.location.origin +
+      window.location.pathname +
+      "#" + id;
+
+    // Generate QR code
+    new QRCode(qrBox, {
+      text: placeURL,
+      width: 200,
+      height: 200,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Download QR code
+    downloadButton.addEventListener("click", function () {
+
+      const canvas = qrBox.querySelector("canvas");
+      const img = qrBox.querySelector("img");
+
+      let imageURL = "";
+
+      if (canvas) {
+        imageURL = canvas.toDataURL("image/png");
+      } else if (img) {
+        imageURL = img.src;
+      }
+
+      if (!imageURL) {
+        alert("QR code is still loading. Try again.");
+        return;
+      }
+
+      const link = document.createElement("a");
+
+      link.href = imageURL;
+      link.download = id + "-QR-Code.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+  }
+}
